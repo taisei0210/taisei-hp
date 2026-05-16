@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>たいせいのホームページ</title>
+  <meta name="description" content="九州大学2年生・たいせいの自己紹介ページ。AI・音楽・ひとり旅が好きです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #FF6B6B;
+      --yellow: #FFD93D;
+      --mint: #6BCB77;
+      --sky: #4D96FF;
+      --pink: #FF6FC8;
+      --orange: #FF9A3C;
+      --bg: #FFFDF4;
+      --text: #2D2D2D;
+      --card-bg: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', 'Nunito', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== FLOATING SHAPES ===== */
+    .shape {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite;
+    }
+    .shape-1 { width: 400px; height: 400px; background: var(--coral); top: -100px; left: -150px; animation-delay: 0s; }
+    .shape-2 { width: 300px; height: 300px; background: var(--yellow); bottom: 100px; right: -80px; animation-delay: 2s; }
+    .shape-3 { width: 200px; height: 200px; background: var(--sky); top: 50%; left: 70%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      background: rgba(255, 253, 244, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 107, 107, 0.15);
+    }
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--coral), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 3px;
+      border-radius: 2px;
+      background: var(--coral);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--coral); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      color: white;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      animation: slideUp 0.7s ease 0.1s both;
+    }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--coral), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: #666;
+      max-width: 560px;
+      line-height: 1.7;
+      animation: slideUp 0.7s ease 0.2s both;
+      margin-bottom: 36px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      animation: slideUp 0.7s ease 0.3s both;
+    }
+    .tag {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .tag:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .tag-ai    { color: var(--sky);    border-color: var(--sky);    background: rgba(77,150,255,0.08); }
+    .tag-music { color: var(--coral);  border-color: var(--coral);  background: rgba(255,107,107,0.08); }
+    .tag-travel{ color: var(--mint);   border-color: var(--mint);   background: rgba(107,203,119,0.08); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #aaa;
+      font-size: 0.8rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .scroll-hint::after {
+      content: '▼';
+      font-size: 1rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 5px;
+      border-radius: 999px;
+      margin: 12px auto 0;
+    }
+    .section-title.coral::after { background: var(--coral); }
+    .section-title.sky::after   { background: var(--sky); }
+    .section-title.mint::after  { background: var(--mint); }
+
+    /* ===== ABOUT ===== */
+    .about-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+      border: 2px solid rgba(255,107,107,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 6px;
+      background: linear-gradient(90deg, var(--coral), var(--yellow), var(--mint), var(--sky));
+    }
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #444;
+    }
+    .about-text p { margin-bottom: 14px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .highlight {
+      background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(255,217,61,0.15));
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--coral);
+    }
+
+    /* ===== PHOTO ===== */
+    #photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .photo-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--coral), var(--yellow), var(--mint), var(--sky), var(--pink));
+      z-index: -1;
+      animation: rotateBorder 4s linear infinite;
+    }
+    @keyframes rotateBorder {
+      from { filter: hue-rotate(0deg); }
+      to   { filter: hue-rotate(360deg); }
+    }
+    .photo-img {
+      width: min(480px, 90vw);
+      height: min(480px, 90vw);
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+    }
+    .photo-caption {
+      font-size: 1rem;
+      color: #888;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ===== INTEREST CARDS ===== */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .interest-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.07);
+      border: 2px solid transparent;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .interest-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.12);
+    }
+    .interest-card.ai    { border-color: rgba(77,150,255,0.3); }
+    .interest-card.music { border-color: rgba(255,107,107,0.3); }
+    .interest-card.travel{ border-color: rgba(107,203,119,0.3); }
+    .interest-card:hover.ai    { border-color: var(--sky); }
+    .interest-card:hover.music { border-color: var(--coral); }
+    .interest-card:hover.travel{ border-color: var(--mint); }
+
+    .interest-emoji {
+      font-size: 2.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .interest-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .interest-text {
+      font-size: 0.92rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      text-align: center;
+    }
+    .contact-card {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF9A3C 50%, #FFD93D 100%);
+      border-radius: 28px;
+      padding: 52px 40px;
+      color: white;
+      box-shadow: 0 12px 50px rgba(255,107,107,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content: '✉';
+      position: absolute;
+      font-size: 200px;
+      right: -20px;
+      bottom: -40px;
+      opacity: 0.08;
+    }
+    .contact-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .contact-sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    .contact-btn {
+      display: inline-block;
+      background: white;
+      color: var(--coral);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .contact-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: #aaa;
+      font-size: 0.85rem;
+      border-top: 2px solid rgba(0,0,0,0.05);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== FADE-IN ON SCROLL ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      .about-card { padding: 28px 20px; }
+      .contact-card { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景の丸 -->
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+
+  <!-- ナビ -->
+  <nav>
+    <div class="nav-logo">TAISEI 🎸</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#photo">Photo</a></li>
+      <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ヒーロー -->
+  <section id="hero">
+    <div class="hero-badge">👋 はじめまして！</div>
+    <h1 class="hero-title">Hi, I'm <span>たいせい</span></h1>
+    <p class="hero-sub">
+      九州大学2年生。AIが得意で、音楽とひとり旅が好きな07です。<br>
+      AI時代に大事なのは「文化」と「人の縁」だと思ってます。
+    </p>
+    <div class="hero-tags">
+      <span class="tag tag-ai">🤖 AI</span>
+      <span class="tag tag-music">🎵 音楽</span>
+      <span class="tag tag-travel">🚂 ひとり旅</span>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title coral">About Me</h2>
+    <div class="about-card fade-in">
+      <div class="about-text">
+        <p>
+          <span class="highlight">九州大学2年生</span>、<span class="highlight">07生まれ</span>です。
+          なんで07って言うかというと、若いほうが偉いと思ってるからです笑笑。
+          早生まれの不遇の反動です。つまりはマインドセットってことで許して。
+        </p>
+        <p>
+          AIの人間と思われがちなのですが、AIとしか思われてなかったなら心外です笑笑。
+          最近AIと少し仲違いしておりまして、AIに頼りすぎていたなと反省している今日この頃です。
+        </p>
+        <p>
+          でも、<span class="highlight">AIというアセット</span>があるので、みんなに伝授していきます。
+          AI時代に大事なのは文化や人の縁を大切にすること、という本質に気づいた今、価値提供！ 💪
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo -->
+  <section id="photo" style="max-width:900px; margin:0 auto; padding:80px 24px;">
+    <h2 class="section-title sky">Photo 🎸</h2>
+    <div class="photo-wrapper fade-in">
+      <img
+        class="photo-img"
+        src="images/自分ギター.jpg"
+        alt="たいせいとギター"
+        id="main-photo"
+      />
+    </div>
+    <p class="photo-caption fade-in">ギター弾いてます 🎸</p>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <h2 class="section-title mint">Interests</h2>
+    <div class="interests-grid">
+      <div class="interest-card ai fade-in">
+        <span class="interest-emoji">🤖</span>
+        <div class="interest-title" style="color: var(--sky);">AI</div>
+        <p class="interest-text">
+          AIとの話し方、AIツールの種類、AIの今、バイブコーディング、コンテクストエンジニアリング、画像生成とか教えれます！
+        </p>
+      </div>
+      <div class="interest-card music fade-in">
+        <span class="interest-emoji">🎵</span>
+        <div class="interest-title" style="color: var(--coral);">音楽</div>
+        <p class="interest-text">
+          音楽めっちゃ好きです。特に<strong>昔の曲</strong>が好き。
+          昭和歌謡・90s JPOP・オールディーズあたりは詳しい自信あります。
+          音楽語りましょう！
+        </p>
+      </div>
+      <div class="interest-card travel fade-in">
+        <span class="interest-emoji">🚂</span>
+        <div class="interest-title" style="color: var(--mint);">ひとり旅</div>
+        <p class="interest-text">
+          特に<strong>青春18きっぷ旅</strong>が好き。
+          在学中に日本全都道府県制覇する予定です！
+          海外もいいけど、日本の旅が好きすぎる。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title coral">Contact</h2>
+    <div class="contact-card fade-in">
+      <div class="contact-title">気軽に話しかけてね！</div>
+      <p class="contact-sub">
+        AI・音楽・旅・なんでも大歓迎。<br>
+        DMお待ちしてます 😊
+      </p>
+      <a
+        id="contact-btn"
+        class="contact-btn"
+        href="https://www.instagram.com/taisei_masaki_ceb?igsh=MWk3OWwzOXlkcm5kbw=="
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📷 Instagramでつながる
+      </a>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <p>© 2026 たいせい · Made with 🎸 & ☕</p>
+  </footer>
+
+  <script>
+    // スクロールでフェードイン
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
